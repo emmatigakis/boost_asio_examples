@@ -1,7 +1,7 @@
 include(CheckCXXCompilerFlag)
 
 macro(
-  myproject_enable_hardening
+  boost_asio_examples_enable_hardening
   target
   global
   ubsan_minimal_runtime)

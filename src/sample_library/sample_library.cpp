@@ -1,4 +1,4 @@
-#include <myproject/sample_library.hpp>
+#include <boost_asio_examples/sample_library.hpp>
 
 int factorial(int input) noexcept
 {

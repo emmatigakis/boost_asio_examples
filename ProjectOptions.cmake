@@ -7,7 +7,7 @@ include(CheckCXXCompilerFlag)
 include(CheckCXXSourceCompiles)
 
 
-macro(myproject_supports_sanitizers)
+macro(boost_asio_examples_supports_sanitizers)
   if((CMAKE_CXX_COMPILER_ID MATCHES ".*Clang.*" OR CMAKE_CXX_COMPILER_ID MATCHES ".*GNU.*") AND NOT WIN32)
 
     message(STATUS "Sanity checking UndefinedBehaviorSanitizer, it should be supported on this platform")
@@ -54,183 +54,183 @@ macro(myproject_supports_sanitizers)
   endif()
 endmacro()
 
-macro(myproject_setup_options)
-  option(myproject_ENABLE_HARDENING "Enable hardening" ON)
-  option(myproject_ENABLE_COVERAGE "Enable coverage reporting" OFF)
+macro(boost_asio_examples_setup_options)
+  option(boost_asio_examples_ENABLE_HARDENING "Enable hardening" ON)
+  option(boost_asio_examples_ENABLE_COVERAGE "Enable coverage reporting" OFF)
   cmake_dependent_option(
-    myproject_ENABLE_GLOBAL_HARDENING
+    boost_asio_examples_ENABLE_GLOBAL_HARDENING
     "Attempt to push hardening options to built dependencies"
     ON
-    myproject_ENABLE_HARDENING
+    boost_asio_examples_ENABLE_HARDENING
     OFF)
 
-  myproject_supports_sanitizers()
+  boost_asio_examples_supports_sanitizers()
 
-  if(NOT PROJECT_IS_TOP_LEVEL OR myproject_PACKAGING_MAINTAINER_MODE)
-    option(myproject_ENABLE_IPO "Enable IPO/LTO" OFF)
-    option(myproject_WARNINGS_AS_ERRORS "Treat Warnings As Errors" OFF)
-    option(myproject_ENABLE_USER_LINKER "Enable user-selected linker" OFF)
-    option(myproject_ENABLE_SANITIZER_ADDRESS "Enable address sanitizer" OFF)
-    option(myproject_ENABLE_SANITIZER_LEAK "Enable leak sanitizer" OFF)
-    option(myproject_ENABLE_SANITIZER_UNDEFINED "Enable undefined sanitizer" OFF)
-    option(myproject_ENABLE_SANITIZER_THREAD "Enable thread sanitizer" OFF)
-    option(myproject_ENABLE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
-    option(myproject_ENABLE_UNITY_BUILD "Enable unity builds" OFF)
-    option(myproject_ENABLE_CLANG_TIDY "Enable clang-tidy" OFF)
-    option(myproject_ENABLE_CPPCHECK "Enable cpp-check analysis" OFF)
-    option(myproject_ENABLE_PCH "Enable precompiled headers" OFF)
-    option(myproject_ENABLE_CACHE "Enable ccache" OFF)
+  if(NOT PROJECT_IS_TOP_LEVEL OR boost_asio_examples_PACKAGING_MAINTAINER_MODE)
+    option(boost_asio_examples_ENABLE_IPO "Enable IPO/LTO" OFF)
+    option(boost_asio_examples_WARNINGS_AS_ERRORS "Treat Warnings As Errors" OFF)
+    option(boost_asio_examples_ENABLE_USER_LINKER "Enable user-selected linker" OFF)
+    option(boost_asio_examples_ENABLE_SANITIZER_ADDRESS "Enable address sanitizer" OFF)
+    option(boost_asio_examples_ENABLE_SANITIZER_LEAK "Enable leak sanitizer" OFF)
+    option(boost_asio_examples_ENABLE_SANITIZER_UNDEFINED "Enable undefined sanitizer" OFF)
+    option(boost_asio_examples_ENABLE_SANITIZER_THREAD "Enable thread sanitizer" OFF)
+    option(boost_asio_examples_ENABLE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
+    option(boost_asio_examples_ENABLE_UNITY_BUILD "Enable unity builds" OFF)
+    option(boost_asio_examples_ENABLE_CLANG_TIDY "Enable clang-tidy" OFF)
+    option(boost_asio_examples_ENABLE_CPPCHECK "Enable cpp-check analysis" OFF)
+    option(boost_asio_examples_ENABLE_PCH "Enable precompiled headers" OFF)
+    option(boost_asio_examples_ENABLE_CACHE "Enable ccache" OFF)
   else()
-    option(myproject_ENABLE_IPO "Enable IPO/LTO" ON)
-    option(myproject_WARNINGS_AS_ERRORS "Treat Warnings As Errors" ON)
-    option(myproject_ENABLE_USER_LINKER "Enable user-selected linker" OFF)
-    option(myproject_ENABLE_SANITIZER_ADDRESS "Enable address sanitizer" ${SUPPORTS_ASAN})
-    option(myproject_ENABLE_SANITIZER_LEAK "Enable leak sanitizer" OFF)
-    option(myproject_ENABLE_SANITIZER_UNDEFINED "Enable undefined sanitizer" ${SUPPORTS_UBSAN})
-    option(myproject_ENABLE_SANITIZER_THREAD "Enable thread sanitizer" OFF)
-    option(myproject_ENABLE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
-    option(myproject_ENABLE_UNITY_BUILD "Enable unity builds" OFF)
-    option(myproject_ENABLE_CLANG_TIDY "Enable clang-tidy" ON)
-    option(myproject_ENABLE_CPPCHECK "Enable cpp-check analysis" ON)
-    option(myproject_ENABLE_PCH "Enable precompiled headers" OFF)
-    option(myproject_ENABLE_CACHE "Enable ccache" ON)
+    option(boost_asio_examples_ENABLE_IPO "Enable IPO/LTO" ON)
+    option(boost_asio_examples_WARNINGS_AS_ERRORS "Treat Warnings As Errors" ON)
+    option(boost_asio_examples_ENABLE_USER_LINKER "Enable user-selected linker" OFF)
+    option(boost_asio_examples_ENABLE_SANITIZER_ADDRESS "Enable address sanitizer" ${SUPPORTS_ASAN})
+    option(boost_asio_examples_ENABLE_SANITIZER_LEAK "Enable leak sanitizer" OFF)
+    option(boost_asio_examples_ENABLE_SANITIZER_UNDEFINED "Enable undefined sanitizer" ${SUPPORTS_UBSAN})
+    option(boost_asio_examples_ENABLE_SANITIZER_THREAD "Enable thread sanitizer" OFF)
+    option(boost_asio_examples_ENABLE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
+    option(boost_asio_examples_ENABLE_UNITY_BUILD "Enable unity builds" OFF)
+    option(boost_asio_examples_ENABLE_CLANG_TIDY "Enable clang-tidy" ON)
+    option(boost_asio_examples_ENABLE_CPPCHECK "Enable cpp-check analysis" ON)
+    option(boost_asio_examples_ENABLE_PCH "Enable precompiled headers" OFF)
+    option(boost_asio_examples_ENABLE_CACHE "Enable ccache" ON)
   endif()
 
   if(NOT PROJECT_IS_TOP_LEVEL)
     mark_as_advanced(
-      myproject_ENABLE_IPO
-      myproject_WARNINGS_AS_ERRORS
-      myproject_ENABLE_USER_LINKER
-      myproject_ENABLE_SANITIZER_ADDRESS
-      myproject_ENABLE_SANITIZER_LEAK
-      myproject_ENABLE_SANITIZER_UNDEFINED
-      myproject_ENABLE_SANITIZER_THREAD
-      myproject_ENABLE_SANITIZER_MEMORY
-      myproject_ENABLE_UNITY_BUILD
-      myproject_ENABLE_CLANG_TIDY
-      myproject_ENABLE_CPPCHECK
-      myproject_ENABLE_COVERAGE
-      myproject_ENABLE_PCH
-      myproject_ENABLE_CACHE)
+      boost_asio_examples_ENABLE_IPO
+      boost_asio_examples_WARNINGS_AS_ERRORS
+      boost_asio_examples_ENABLE_USER_LINKER
+      boost_asio_examples_ENABLE_SANITIZER_ADDRESS
+      boost_asio_examples_ENABLE_SANITIZER_LEAK
+      boost_asio_examples_ENABLE_SANITIZER_UNDEFINED
+      boost_asio_examples_ENABLE_SANITIZER_THREAD
+      boost_asio_examples_ENABLE_SANITIZER_MEMORY
+      boost_asio_examples_ENABLE_UNITY_BUILD
+      boost_asio_examples_ENABLE_CLANG_TIDY
+      boost_asio_examples_ENABLE_CPPCHECK
+      boost_asio_examples_ENABLE_COVERAGE
+      boost_asio_examples_ENABLE_PCH
+      boost_asio_examples_ENABLE_CACHE)
   endif()
 
-  myproject_check_libfuzzer_support(LIBFUZZER_SUPPORTED)
-  if(LIBFUZZER_SUPPORTED AND (myproject_ENABLE_SANITIZER_ADDRESS OR myproject_ENABLE_SANITIZER_THREAD OR myproject_ENABLE_SANITIZER_UNDEFINED))
+  boost_asio_examples_check_libfuzzer_support(LIBFUZZER_SUPPORTED)
+  if(LIBFUZZER_SUPPORTED AND (boost_asio_examples_ENABLE_SANITIZER_ADDRESS OR boost_asio_examples_ENABLE_SANITIZER_THREAD OR boost_asio_examples_ENABLE_SANITIZER_UNDEFINED))
     set(DEFAULT_FUZZER ON)
   else()
     set(DEFAULT_FUZZER OFF)
   endif()
 
-  option(myproject_BUILD_FUZZ_TESTS "Enable fuzz testing executable" ${DEFAULT_FUZZER})
+  option(boost_asio_examples_BUILD_FUZZ_TESTS "Enable fuzz testing executable" ${DEFAULT_FUZZER})
 
 endmacro()
 
-macro(myproject_global_options)
-  if(myproject_ENABLE_IPO)
+macro(boost_asio_examples_global_options)
+  if(boost_asio_examples_ENABLE_IPO)
     include(cmake/InterproceduralOptimization.cmake)
-    myproject_enable_ipo()
+    boost_asio_examples_enable_ipo()
   endif()
 
-  myproject_supports_sanitizers()
+  boost_asio_examples_supports_sanitizers()
 
-  if(myproject_ENABLE_HARDENING AND myproject_ENABLE_GLOBAL_HARDENING)
+  if(boost_asio_examples_ENABLE_HARDENING AND boost_asio_examples_ENABLE_GLOBAL_HARDENING)
     include(cmake/Hardening.cmake)
     if(NOT SUPPORTS_UBSAN 
-       OR myproject_ENABLE_SANITIZER_UNDEFINED
-       OR myproject_ENABLE_SANITIZER_ADDRESS
-       OR myproject_ENABLE_SANITIZER_THREAD
-       OR myproject_ENABLE_SANITIZER_LEAK)
+       OR boost_asio_examples_ENABLE_SANITIZER_UNDEFINED
+       OR boost_asio_examples_ENABLE_SANITIZER_ADDRESS
+       OR boost_asio_examples_ENABLE_SANITIZER_THREAD
+       OR boost_asio_examples_ENABLE_SANITIZER_LEAK)
       set(ENABLE_UBSAN_MINIMAL_RUNTIME FALSE)
     else()
       set(ENABLE_UBSAN_MINIMAL_RUNTIME TRUE)
     endif()
-    message("${myproject_ENABLE_HARDENING} ${ENABLE_UBSAN_MINIMAL_RUNTIME} ${myproject_ENABLE_SANITIZER_UNDEFINED}")
-    myproject_enable_hardening(myproject_options ON ${ENABLE_UBSAN_MINIMAL_RUNTIME})
+    message("${boost_asio_examples_ENABLE_HARDENING} ${ENABLE_UBSAN_MINIMAL_RUNTIME} ${boost_asio_examples_ENABLE_SANITIZER_UNDEFINED}")
+    boost_asio_examples_enable_hardening(boost_asio_examples_options ON ${ENABLE_UBSAN_MINIMAL_RUNTIME})
   endif()
 endmacro()
 
-macro(myproject_local_options)
+macro(boost_asio_examples_local_options)
   if(PROJECT_IS_TOP_LEVEL)
     include(cmake/StandardProjectSettings.cmake)
   endif()
 
-  add_library(myproject_warnings INTERFACE)
-  add_library(myproject_options INTERFACE)
+  add_library(boost_asio_examples_warnings INTERFACE)
+  add_library(boost_asio_examples_options INTERFACE)
 
   include(cmake/CompilerWarnings.cmake)
-  myproject_set_project_warnings(
-    myproject_warnings
-    ${myproject_WARNINGS_AS_ERRORS}
+  boost_asio_examples_set_project_warnings(
+    boost_asio_examples_warnings
+    ${boost_asio_examples_WARNINGS_AS_ERRORS}
     ""
     ""
     ""
     "")
 
-  if(myproject_ENABLE_USER_LINKER)
+  if(boost_asio_examples_ENABLE_USER_LINKER)
     include(cmake/Linker.cmake)
-    myproject_configure_linker(myproject_options)
+    boost_asio_examples_configure_linker(boost_asio_examples_options)
   endif()
 
   include(cmake/Sanitizers.cmake)
-  myproject_enable_sanitizers(
-    myproject_options
-    ${myproject_ENABLE_SANITIZER_ADDRESS}
-    ${myproject_ENABLE_SANITIZER_LEAK}
-    ${myproject_ENABLE_SANITIZER_UNDEFINED}
-    ${myproject_ENABLE_SANITIZER_THREAD}
-    ${myproject_ENABLE_SANITIZER_MEMORY})
+  boost_asio_examples_enable_sanitizers(
+    boost_asio_examples_options
+    ${boost_asio_examples_ENABLE_SANITIZER_ADDRESS}
+    ${boost_asio_examples_ENABLE_SANITIZER_LEAK}
+    ${boost_asio_examples_ENABLE_SANITIZER_UNDEFINED}
+    ${boost_asio_examples_ENABLE_SANITIZER_THREAD}
+    ${boost_asio_examples_ENABLE_SANITIZER_MEMORY})
 
-  set_target_properties(myproject_options PROPERTIES UNITY_BUILD ${myproject_ENABLE_UNITY_BUILD})
+  set_target_properties(boost_asio_examples_options PROPERTIES UNITY_BUILD ${boost_asio_examples_ENABLE_UNITY_BUILD})
 
-  if(myproject_ENABLE_PCH)
+  if(boost_asio_examples_ENABLE_PCH)
     target_precompile_headers(
-      myproject_options
+      boost_asio_examples_options
       INTERFACE
       <vector>
       <string>
       <utility>)
   endif()
 
-  if(myproject_ENABLE_CACHE)
+  if(boost_asio_examples_ENABLE_CACHE)
     include(cmake/Cache.cmake)
-    myproject_enable_cache()
+    boost_asio_examples_enable_cache()
   endif()
 
   include(cmake/StaticAnalyzers.cmake)
-  if(myproject_ENABLE_CLANG_TIDY)
-    myproject_enable_clang_tidy(myproject_options ${myproject_WARNINGS_AS_ERRORS})
+  if(boost_asio_examples_ENABLE_CLANG_TIDY)
+    boost_asio_examples_enable_clang_tidy(boost_asio_examples_options ${boost_asio_examples_WARNINGS_AS_ERRORS})
   endif()
 
-  if(myproject_ENABLE_CPPCHECK)
-    myproject_enable_cppcheck(${myproject_WARNINGS_AS_ERRORS} "" # override cppcheck options
+  if(boost_asio_examples_ENABLE_CPPCHECK)
+    boost_asio_examples_enable_cppcheck(${boost_asio_examples_WARNINGS_AS_ERRORS} "" # override cppcheck options
     )
   endif()
 
-  if(myproject_ENABLE_COVERAGE)
+  if(boost_asio_examples_ENABLE_COVERAGE)
     include(cmake/Tests.cmake)
-    myproject_enable_coverage(myproject_options)
+    boost_asio_examples_enable_coverage(boost_asio_examples_options)
   endif()
 
-  if(myproject_WARNINGS_AS_ERRORS)
+  if(boost_asio_examples_WARNINGS_AS_ERRORS)
     check_cxx_compiler_flag("-Wl,--fatal-warnings" LINKER_FATAL_WARNINGS)
     if(LINKER_FATAL_WARNINGS)
       # This is not working consistently, so disabling for now
-      # target_link_options(myproject_options INTERFACE -Wl,--fatal-warnings)
+      # target_link_options(boost_asio_examples_options INTERFACE -Wl,--fatal-warnings)
     endif()
   endif()
 
-  if(myproject_ENABLE_HARDENING AND NOT myproject_ENABLE_GLOBAL_HARDENING)
+  if(boost_asio_examples_ENABLE_HARDENING AND NOT boost_asio_examples_ENABLE_GLOBAL_HARDENING)
     include(cmake/Hardening.cmake)
     if(NOT SUPPORTS_UBSAN 
-       OR myproject_ENABLE_SANITIZER_UNDEFINED
-       OR myproject_ENABLE_SANITIZER_ADDRESS
-       OR myproject_ENABLE_SANITIZER_THREAD
-       OR myproject_ENABLE_SANITIZER_LEAK)
+       OR boost_asio_examples_ENABLE_SANITIZER_UNDEFINED
+       OR boost_asio_examples_ENABLE_SANITIZER_ADDRESS
+       OR boost_asio_examples_ENABLE_SANITIZER_THREAD
+       OR boost_asio_examples_ENABLE_SANITIZER_LEAK)
       set(ENABLE_UBSAN_MINIMAL_RUNTIME FALSE)
     else()
       set(ENABLE_UBSAN_MINIMAL_RUNTIME TRUE)
     endif()
-    myproject_enable_hardening(myproject_options OFF ${ENABLE_UBSAN_MINIMAL_RUNTIME})
+    boost_asio_examples_enable_hardening(boost_asio_examples_options OFF ${ENABLE_UBSAN_MINIMAL_RUNTIME})
   endif()
 
 endmacro()
